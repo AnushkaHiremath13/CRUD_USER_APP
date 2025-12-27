@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit User</title>
+</head>
+<body>
+
+<h2>Edit User</h2>
+
+<form id="editForm" method="POST" enctype="multipart/form-data">
+  <label>Name:</label><br>
+  <input type="text" name="name" id="name" required><br><br>
+
+  <label>Date of Birth:</label><br>
+  <input type="date" name="dob" id="dob" required><br><br>
+
+  <label>Email:</label><br>
+  <input type="email" name="email" id="email" required><br><br>
+
+  <label>Mobile:</label><br>
+  <input type="text" name="mobile" id="mobile"
+         pattern="[0-9]{10}" required><br><br>
+
+  <label>Photo (optional):</label><br>
+  <input type="file" name="photo" accept="image/*"><br><br>
+
+  <button type="submit">Update User</button>
+</form>
+
+<script>
+  // Get ID from URL (?id=1)
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  // Fetch user data from backend
+  fetch(`/user/${id}`)
+    .then(response => response.json())
+    .then(user => {
+      document.getElementById("name").value = user.name;
+      document.getElementById("dob").value = user.dob;
+      document.getElementById("email").value = user.email;
+      document.getElementById("mobile").value = user.mobile;
+
+      // Set form action to update route
+      document.getElementById("editForm").action = `/update/${id}`;
+    })
+    .catch(err => {
+      alert("Error loading user data");
+    });
+</script>
+
+</body>
+</html>

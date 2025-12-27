@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD App</title>
+</head>
+<body>
+
+<h2>Add User</h2>
+
+<form action="/add" method="POST" enctype="multipart/form-data">
+  <label>Name:</label>
+  <input type="text" name="name" placeholder="Name" required><br><br>
+  <label>Date of Birth:</label>
+  <input type="date" name="dob" required><br><br>
+  <label>Email:</label>
+  <input type="email" name="email" placeholder="Email" required><br><br>
+  <label>Mobile:</label>
+  <input type="text" name="mobile" placeholder="Mobile"
+         pattern="[0-9]{10}" required><br><br>
+  <label>Photo:</label>
+  <input type="file" name="photo" accept="image/*" required><br><br>
+  <button type="submit">Add User</button>
+</form>
+
+<hr>
+
+<h2>User List</h2>
+<table border="1">
+<tr>
+  <th>Name</th>
+  <th>Email</th>
+  <th>Mobile</th>
+  <th>Photo</th>
+  <th>Action</th>
+</tr>
+<tbody id="data"></tbody>
+</table>
+
+<script>
+fetch("/users")
+  .then(res => res.json())
+  .then(data => {
+    let rows = "";
+    data.forEach(u => {
+      rows += `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.email}</td>
+          <td>${u.mobile}</td>
+          <td><img src="/uploads/${u.photo}" width="60"></td>
+          <td>
+  <a href="edit.html?id=${u.id}">Edit</a> |
+  <a href="/delete/${u.id}">Delete</a>
+</td>
+        </tr>
+      `;
+    });
+    document.getElementById("data").innerHTML = rows;
+  });
+</script>
+
+</body>
+</html>
